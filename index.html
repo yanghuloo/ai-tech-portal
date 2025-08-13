@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI & 科技资讯导航</title>
+  <style>
+    :root { --bg:#0f172a; --fg:#e5e7eb; --muted:#94a3b8; --card:#111827; --accent:#38bdf8; --link:#93c5fd; }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:var(--bg); color:var(--fg);}
+    header{position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.2) blur(8px); background:rgba(15,23,42,.75); border-bottom:1px solid #1f2937;}
+    .wrap{max-width:1040px; margin:0 auto; padding:20px;}
+    h1{margin:6px 0 12px; font-size:28px}
+    .subtitle{color:var(--muted); margin-top:-6px; font-size:14px}
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    input[type="search"]{flex:1; padding:10px 12px; border-radius:10px; border:1px solid #1f2937; background:#0b1220; color:var(--fg); outline:none}
+    .chip{padding:8px 12px; border:1px solid #1f2937; background:#0b1220; border-radius:999px; font-size:13px; cursor:pointer}
+    .chip[active]{border-color:var(--accent); color:#e0f2fe}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:18px}
+    .card{border:1px solid #1f2937; background:var(--card); border-radius:14px; padding:14px; transition:transform .12s ease}
+    .card:hover{transform:translateY(-2px)}
+    .card h3{margin:4px 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13px; line-height:1.4}
+    .card a{display:inline-block; margin-top:10px; color:var(--link); text-decoration:none}
+    .badge{display:inline-block; margin-left:6px; font-size:11px; padding:2px 6px; border-radius:6px; background:#0b1220; border:1px solid #1f2937; color:#cbd5e1}
+    .section-title{margin:28px 0 10px; font-size:18px; color:#dbeafe}
+    footer{color:var(--muted); border-top:1px solid #1f2937; margin-top:28px; padding:18px 0 40px}
+    .row{display:flex; gap:14px; flex-wrap:wrap}
+    .tiny{font-size:12px; color:#9ca3af}
+    .pin{border-left:3px solid var(--accent); padding-left:10px}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; padding:2px 6px; border:1px solid #1f2937; border-bottom-width:2px; border-radius:6px; font-size:12px; background:#0b1220; color:#e5e7eb}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>AI & 科技资讯导航</h1>
+      <div class="subtitle">快速直达 · 学术 / 新闻 / 社区 / 官方博客 · 最近更新：2025-08-13</div>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="搜索来源名称或简介…（试试：arXiv / GitHub / 顶会）" />
+        <button id="reset" class="chip">清空</button>
+        <button class="chip" data-tag="学术">学术</button>
+        <button class="chip" data-tag="新闻">新闻</button>
+        <button class="chip" data-tag="社区">社区</button>
+        <button class="chip" data-tag="官方">官方</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pin tiny">提示：按 <span class="kbd">/</span> 聚焦搜索；<span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> 在新标签打开当前高亮结果。</div>
+
+    <h2 class="section-title">学术类</h2>
+    <section class="grid" id="sec-academic">
+      <!-- Academic cards -->
+    </section>
+
+    <h2 class="section-title">新闻与资讯</h2>
+    <section class="grid" id="sec-news">
+      <!-- News cards -->
+    </section>
+
+    <h2 class="section-title">社区与技术论坛</h2>
+    <section class="grid" id="sec-community">
+      <!-- Community cards -->
+    </section>
+
+    <h2 class="section-title">官方发布与公司博客</h2>
+    <section class="grid" id="sec-official">
+      <!-- Official cards -->
+    </section>
+
+    <footer>
+      <div class="row tiny">
+        <div>© 2025 AI & Tech Portal · 本页纯静态，无跟踪。</div>
+        <div>建议：每天 5 分钟浏览「学术 + 新闻 + 官方」，每周查看「会议/期刊」。</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const sources = [
+      // 学术
+      {title:'arXiv', desc:'AI/ML 最新预印本论文', url:'https://arxiv.org', tags:['学术'], section:'sec-academic'},
+      {title:'Google Scholar', desc:'跨学科文献搜索', url:'https://scholar.google.com', tags:['学术'], section:'sec-academic'},
+      {title:'IEEE Xplore', desc:'工程与计算机期刊/会议', url:'https://ieeexplore.ieee.org', tags:['学术'], section:'sec-academic'},
+      {title:'ACM Digital Library', desc:'计算机科学权威文献库', url:'https://dl.acm.org', tags:['学术'], section:'sec-academic'},
+      {title:'NeurIPS', desc:'机器学习顶会', url:'https://neurips.cc', tags:['学术'], section:'sec-academic'},
+      {title:'ICML', desc:'机器学习顶会', url:'https://icml.cc', tags:['学术'], section:'sec-academic'},
+      {title:'ICLR', desc:'表示学习国际会议', url:'https://iclr.cc', tags:['学术'], section:'sec-academic'},
+      {title:'CVPR', desc:'计算机视觉顶会', url:'https://cvpr.thecvf.com', tags:['学术'], section:'sec-academic'},
+      {title:'ACL', desc:'自然语言处理顶会', url:'https://www.aclweb.org', tags:['学术'], section:'sec-academic'},
+      {title:'JMLR', desc:'Journal of Machine Learning Research', url:'https://www.jmlr.org', tags:['学术'], section:'sec-academic'},
+      {title:'IEEE TPAMI', desc:'模式识别顶刊', url:'https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=34', tags:['学术'], section:'sec-academic'},
+
+      // 新闻
+      {title:'MIT Technology Review', desc:'科技前沿与产业洞察', url:'https://www.technologyreview.com', tags:['新闻'], section:'sec-news'},
+      {title:'Wired', desc:'科技与社会文化', url:'https://www.wired.com', tags:['新闻'], section:'sec-news'},
+      {title:'The Verge', desc:'消费电子与科技趋势', url:'https://www.theverge.com', tags:['新闻'], section:'sec-news'},
+      {title:'TechCrunch', desc:'创业投融资与新创公司', url:'https://techcrunch.com', tags:['新闻'], section:'sec-news'},
+      {title:'VentureBeat AI', desc:'AI 商业与应用', url:'https://venturebeat.com/category/ai/', tags:['新闻'], section:'sec-news'},
+      {title:'机器之心', desc:'中文 AI 媒体', url:'https://www.jiqizhixin.com', tags:['新闻'], section:'sec-news'},
+      {title:'量子位', desc:'中文 AI 资讯', url:'https://www.qbitai.com', tags:['新闻'], section:'sec-news'},
+
+      // 社区
+      {title:'Hacker News', desc:'创业与硬核技术讨论', url:'https://news.ycombinator.com', tags:['社区'], section:'sec-community'},
+      {title:'Reddit r/MachineLearning', desc:'机器学习社区', url:'https://www.reddit.com/r/MachineLearning/', tags:['社区'], section:'sec-community'},
+      {title:'Stack Overflow', desc:'编程问答', url:'https://stackoverflow.com', tags:['社区'], section:'sec-community'},
+      {title:'GitHub Trending', desc:'热门开源项目', url:'https://github.com/trending', tags:['社区'], section:'sec-community'},
+      {title:'知乎·人工智能', desc:'中文问答与长文', url:'https://www.zhihu.com/topic/19559450/hot', tags:['社区'], section:'sec-community'},
+      {title:'掘金·AI', desc:'中文技术文章', url:'https://juejin.cn/ai', tags:['社区'], section:'sec-community'},
+      {title:'CSDN·AI', desc:'中文开发者社区', url:'https://www.csdn.net/nav/ai', tags:['社区'], section:'sec-community'},
+      {title:'Bilibili·AI', desc:'视频教程与分享', url:'https://www.bilibili.com/v/tech/ai/', tags:['社区'], section:'sec-community'},
+
+      // 官方
+      {title:'OpenAI Blog', desc:'模型、研究与产品发布', url:'https://openai.com/blog', tags:['官方'], section:'sec-official'},
+      {title:'Google DeepMind', desc:'研究与前沿进展', url:'https://deepmind.google/discover/blog/', tags:['官方'], section:'sec-official'},
+      {title:'Meta AI', desc:'研究、开源与论文', url:'https://ai.meta.com/blog/', tags:['官方'], section:'sec-official'},
+      {title:'Microsoft Research Blog', desc:'研究与产品技术', url:'https://www.microsoft.com/en-us/research/blog/', tags:['官方'], section:'sec-official'},
+      {title:'Hugging Face Blog', desc:'开源生态与模型', url:'https://huggingface.co/blog', tags:['官方'], section:'sec-official'},
+      {title:'PyTorch Blog', desc:'框架与生态动态', url:'https://pytorch.org/blog/', tags:['官方'], section:'sec-official'},
+      {title:'TensorFlow Blog', desc:'谷歌开源框架进展', url:'https://blog.tensorflow.org/', tags:['官方'], section:'sec-official'}
+    ];
+
+    const sections = {
+      'sec-academic': document.getElementById('sec-academic'),
+      'sec-news': document.getElementById('sec-news'),
+      'sec-community': document.getElementById('sec-community'),
+      'sec-official': document.getElementById('sec-official')
+    };
+
+    // Card component
+    function cardHTML(s) {
+      const tags = s.tags.map(t=>`<span class="badge">${t}</span>`).join('');
+      return `<article class="card" data-title="${s.title.toLowerCase()}" data-desc="${s.desc.toLowerCase()}" data-tags="${s.tags.join(',')}">
+        <h3>${s.title} ${tags}</h3>
+        <p>${s.desc}</p>
+        <a href="${s.url}" target="_blank" rel="noopener">访问网站 ↗</a>
+      </article>`;
+    }
+
+    // Render cards
+    sources.forEach(s => { sections[s.section].insertAdjacentHTML('beforeend', cardHTML(s)); });
+
+    // Search & filter
+    const q = document.getElementById('q');
+    const chips = [...document.querySelectorAll('.chip[data-tag]')];
+    const resetBtn = document.getElementById('reset');
+    const cards = [...document.querySelectorAll('.card')];
+    let activeTag = null;
+
+    function applyFilter() {
+      const term = (q.value || '').trim().toLowerCase();
+      cards.forEach(c => {
+        const txt = c.dataset.title + ' ' + c.dataset.desc + ' ' + c.dataset.tags.toLowerCase();
+        const tagOK = !activeTag || c.dataset.tags.includes(activeTag);
+        const textOK = !term || txt.includes(term);
+        c.style.display = (tagOK && textOK) ? '' : 'none';
+      });
+    }
+
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      if (activeTag === chip.dataset.tag) { activeTag = null; chip.removeAttribute('active'); }
+      else { activeTag = chip.dataset.tag; chips.forEach(c=>c.removeAttribute('active')); chip.setAttribute('active',''); }
+      applyFilter();
+    }));
+
+    resetBtn.addEventListener('click', () => {
+      q.value=''; activeTag=null; chips.forEach(c=>c.removeAttribute('active')); applyFilter(); q.focus();
+    });
+
+    // keyboard shortcuts
+    document.addEventListener('keydown', (e)=>{
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        const first = cards.find(c => c.style.display !== 'none');
+        if (first) first.querySelector('a').click();
+      }
+    });
+  </script>
+</body>
+</html>
